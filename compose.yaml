@@ -11,7 +11,7 @@ services:
       - "${SYNCTHING_CONFIG_DIR:-${HOST_DATA_DIR:-./data}/config}:/var/syncthing/config"
       - "${SYNCTHING_STORAGE_DIR:-${HOST_DATA_DIR:-./data}/data}:/var/syncthing"
     ports:
-      - "127.0.0.1:${WEB_UI_PORT:-8384}:8384"
+      - "${WEB_UI_PORT:-8384}:8384"
       - target: 22000
         published: "${SYNC_TCP_PORT:-22000}"
         protocol: tcp
